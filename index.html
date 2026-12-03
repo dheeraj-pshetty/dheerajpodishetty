@@ -890,7 +890,14 @@ const DEFAULT_CONTENT = {
       "start": "2025-12",
       "end": "",
       "summary": "Promoted from Senior Data Engineer in December 2025. I work full-time for Wipro and am contracted to Humana as Lead Data Engineer.",
-      "bullets": []
+      "bullets": [
+        "Lead data engineering delivery for Humana, from solution design and planning through build, release and support.",
+        "Design ETL/ELT pipelines on a medallion architecture using Databricks, PySpark, and Airflow on Azure.",
+        "Guide engineers through design sessions, code reviews, and mentoring on pipeline design and SQL optimization.",
+        "Set data quality standards, with automated validation, reconciliation, and monitoring in Python and SQL.",
+        "Oversee data governance, including access controls, metadata and lineage, so sensitive data is handled properly.",
+        "Work with product owners, analysts, and business teams to turn requirements into data models and delivery plans."
+      ]
     },
     {
       "title": "Senior Data Engineer",
@@ -2115,7 +2122,8 @@ document.addEventListener('DOMContentLoaded', function() {
       [/educat|degree|universit|college|gpa|master|bachelor|stud(y|ied)/i, function(){ return content.education.map(function(e){ return e.degree + ', ' + e.school + ' (' + label(toIndex(e.finished)) + (e.gpa ? ', GPA ' + e.gpa : '') + ')'; }).join('. ') + '.'; }],
       [/stack|skill|tech|tool|language|python|sql|spark|airflow|azure|aws|cloud|databricks|database|tableau|power bi/i, function(){ return content.skills.map(function(c){ return c.name + ': ' + c.items.slice(0, 5).join(', '); }).join('. ') + '.'; }],
       [/\bteam\b|\blead|\bled\b|manage|mentor/i, function(){
-        var hit = roles.slice().reverse().flatMap(function(r){ return r.bullets; }).find(function(b){ return /\b(led|team|mentor)/i.test(b); });
+        var lines = roles.slice().reverse().flatMap(function(r){ return r.bullets; });
+        var hit = lines.find(function(b){ return /\bteam of \d/i.test(b); }) || lines.find(function(b){ return /\b(led|lead|team|mentor)/i.test(b); });
         return hit || now.title + ' at ' + now.company + ', since ' + label(now.start) + '.';
       }],
       [/achiev|result|impact|accompl|metric/i, function(){ return content.results.map(function(r){ return r.metric + ': ' + r.result; }).join('. ') + '.'; }],
