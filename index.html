@@ -739,7 +739,7 @@ footer button{ text-decoration:underline; text-underline-offset:4px; min-height:
 
 <footer>
   <div class="wrap">
-    <span>© <span data-exp="year">2026</span> <span data-text="name">Dheeraj Podishetty</span></span>
+    <span>© <span data-exp="year">2019–2026</span> <span data-text="name">Dheeraj Podishetty</span></span>
     <button id="navAdminBtn" type="button">Admin</button>
   </div>
 </footer>
@@ -1076,7 +1076,7 @@ function renderExperience(){
 
   document.querySelectorAll('[data-text]').forEach(el => { el.textContent = fill(content.basics[el.dataset.text]); });
   setExp('this-month', label(nowIndex()));
-  setExp('year', new Date().getFullYear());
+  setExp('year', [...new Set([Math.floor(roles[0].start / 12), new Date().getFullYear()])].join('\u2013')); /* first job's year to this year */
 
   $('tenureNum').innerHTML = `${y} <small>${y === 1 ? 'year' : 'years'}</small>` + (m ? ` ${m} <small>${m === 1 ? 'month' : 'months'}</small>` : '');
   $('monthsCap').textContent = m ? `${plural(m, 'month')} into year ${y + 1}` : `Year ${y + 1} starts this month`;
