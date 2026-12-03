@@ -848,6 +848,15 @@ footer button{ text-decoration:underline; text-underline-offset:4px; min-height:
 const $ = id => document.getElementById(id);
 
 /* ============================================================
+   KEYS: all of them are here. Everyone who opens the site can read
+   this file, so only keys made to be public belong in it. Never add
+   the admin password or a Supabase "service_role" / secret key.
+   ============================================================ */
+const WEB3FORMS_KEY = 'c57cb6a0-c523-49ed-a71c-74fafc35e0a9'; /* contact form: which inbox gets the messages */
+const SUPA_URL = 'https://zljnrlhwhxjgxlccducy.supabase.co';
+const SUPA_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inpsam5ybGh3aHhqZ3hsY2NkdWN5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODIyNDAyNjksImV4cCI6MjA5NzgxNjI2OX0.40XxkzoIAONigxCRtxoP2-UnXJYq9bxWaSrrIAJohpQ'; /* public "anon" key */
+
+/* ============================================================
    CONTENT: what the site shows until something is saved in the
    admin screen. Once you have saved there, edit there, not here.
    {years} and {company_years} are filled in from the job dates.
@@ -861,8 +870,7 @@ const DEFAULT_CONTENT = {
     "careerHeading": "{company_years} years at Wipro, one steady climb",
     "careerIntro": "I started out building ETL workflows in Hyderabad. Today I own data platforms end to end and have led a team of 17 from Dallas, Texas.",
     "availability": "I'm open to senior data engineering roles and select consulting work. I answer every message myself.",
-    "linkedin": "https://www.linkedin.com/in/dheerajpodishetty",
-    "contactKey": ""
+    "linkedin": "https://www.linkedin.com/in/dheerajpodishetty"
   },
   "photo": "",
   "roles": [
@@ -1262,24 +1270,23 @@ function renderSkills(){
 
 /* ============================================================
    CONTACT: delivered by Web3Forms, so no email address is in this page.
-   The key only identifies the form. Get one at https://web3forms.com
-   (it is emailed to the inbox that should receive messages) and paste
-   it into Admin > Profile.
+   The key is WEB3FORMS_KEY at the top of this script.
    ============================================================ */
 $('contactForm').addEventListener('submit', async e => {
   e.preventDefault();
   const form = e.target, f = new FormData(form), note = $('formNote'), btn = $('sendBtn');
   const say = (text, kind) => { note.textContent = text; note.className = 'form-note ' + kind; };
   if(f.get('website')) return; /* only bots fill the hidden field */
-  const key = content.basics.contactKey.trim();
-  if(!key){ say("Messages aren't switched on yet. Please reach me on LinkedIn for now.", 'bad'); return; }
+  if(!WEB3FORMS_KEY){ say("Messages aren't switched on yet. Please reach me on LinkedIn for now.", 'bad'); return; }
   btn.disabled = true; btn.textContent = 'Sending'; say('', '');
+  const out = new FormData();
+  Object.entries({ access_key: WEB3FORMS_KEY, subject: 'Portfolio message from ' + f.get('name'), from_name: 'Portfolio website',
+    name: f.get('name'), email: f.get('email'), company: f.get('company') || '-', message: f.get('message') }).forEach(([k, v]) => out.append(k, v));
   try {
     const res = await fetch('https://api.web3forms.com/submit', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({ access_key: key, subject: 'Portfolio message from ' + f.get('name'), from_name: 'Portfolio website',
-        name: f.get('name'), email: f.get('email'), company: f.get('company') || '-', message: f.get('message') })
+      headers: { 'Accept': 'application/json' },
+      body: out
     });
     const data = await res.json();
     if(!res.ok || !data.success) throw new Error('HTTP ' + res.status);
@@ -1293,8 +1300,6 @@ $('contactForm').addEventListener('submit', async e => {
 /* ============================================================
    SUPABASE: saved content and certifications
    ============================================================ */
-const SUPA_URL = 'https://zljnrlhwhxjgxlccducy.supabase.co';
-const SUPA_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inpsam5ybGh3aHhqZ3hsY2NkdWN5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODIyNDAyNjksImV4cCI6MjA5NzgxNjI2OX0.40XxkzoIAONigxCRtxoP2-UnXJYq9bxWaSrrIAJohpQ';
 
 async function loadContent(){
   try {
@@ -1681,8 +1686,7 @@ document.addEventListener('DOMContentLoaded', function() {
     ['name', 'Name', 'text'], ['title', 'Job title', 'text'], ['city', 'Location', 'text'], ['linkedin', 'LinkedIn address', 'text'],
     ['intro', 'Introduction', 'area', '{years} becomes your total, such as 7+.'],
     ['careerHeading', 'Experience heading', 'text', '{company_years} becomes your years at your current company, such as Seven.'],
-    ['careerIntro', 'Experience introduction', 'area'], ['availability', 'Availability, shown above the contact form', 'area'],
-    ['contactKey', 'Contact form key', 'text', 'Get it free at web3forms.com by entering the inbox that should receive messages. Visitors never see your address.']
+    ['careerIntro', 'Experience introduction', 'area'], ['availability', 'Availability, shown above the contact form', 'area']
   ];
   var LISTS = {
     roles: { add: 'Add a job', name: 'title', blank: { title: '', company: '', location: '', client: '', note: '', start: '', end: '', summary: '', bullets: [] }, required: ['title', 'company', 'start'],
