@@ -1099,7 +1099,7 @@ const finished = e => new Date(e.finished + '-15T12:00:00').toLocaleDateString('
 /* Career track, drawn to scale from the first job to this month */
 function renderTrack(roles){
   const first = roles[0].start, last = Math.max(nowIndex(), first + 1), pct = i => (i - first) / (last - first) * 100;
-  const rows = roles.map(r => `<div class="track-row"><div class="track-bar ${r.layer} ${r.current ? 'now' : ''}" style="left:${pct(r.start)}%;width:${pct(r.end) - pct(r.start)}%">${escapeHTML(r.title)}</div></div>`).join('');
+  const rows = [...roles].reverse().map(r => `<div class="track-row"><div class="track-bar ${r.layer} ${r.current ? 'now' : ''}" style="left:${pct(r.start)}%;width:${pct(r.end) - pct(r.start)}%">${escapeHTML(r.title)}</div></div>`).join('');
   const years = [];
   for(let i = Math.ceil(first / 12) * 12; i < last; i += 12) years.push(i);
   const step = Math.max(1, Math.ceil(years.length / Math.max(2, Math.floor($('track').clientWidth / 64))));
