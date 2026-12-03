@@ -151,14 +151,14 @@ h1,h2,h3{ font-family:var(--font-display); line-height:1.05; letter-spacing:-.02
 /* ---------- Career ---------- */
 .track{ margin-top:44px; }
 .track-row{ position:relative; height:46px; }
-.track-bar{ position:absolute; inset-block:4px; border-radius:5px; display:flex; align-items:center; padding-inline:14px; font-weight:600; font-size:15px; white-space:nowrap; overflow:hidden; color:#fff; background:#566A73; transform-origin:left; animation:grow 1s var(--ease-out) both; }
+.track-bar{ position:absolute; inset-block:4px; border-radius:5px; display:flex; align-items:center; padding-inline:14px; font-weight:600; font-size:15px; white-space:nowrap; overflow:hidden; color:#fff; background:#566A73; transform-origin:right; animation:grow 1s var(--ease-out) both; }
 .track-bar.bronze{ background:#8F4F2B; }
 .track-bar.gold{ background:#8A620B; }
-.track-bar.now{ border-radius:5px 0 0 5px; border-right:4px solid var(--gold); }
+.track-bar.now{ border-radius:0 5px 5px 0; border-left:4px solid var(--gold); }
 .track-name{ position:absolute; inset-block:0; display:flex; align-items:center; font-weight:600; font-size:15px; white-space:nowrap; }
 @keyframes grow{ from{ transform:scaleX(.6); } }
 .track-axis{ position:relative; height:30px; border-top:1px solid var(--line); font-family:var(--font-mono); font-size:13px; color:var(--ink-soft); }
-.track-axis span{ position:absolute; top:0; padding:6px 0 0 6px; border-left:1px solid var(--line); line-height:1.3; }
+.track-axis span{ position:absolute; top:0; transform:translateX(-100%); padding:6px 6px 0 0; border-right:1px solid var(--line); line-height:1.3; }
 .role{ display:grid; grid-template-columns:clamp(240px,22vw,340px) minmax(0,1fr); gap:24px 56px; padding-top:40px; margin-top:40px; border-top:1px solid var(--line); }
 .role h3{ font-size:27px; font-weight:700; }
 .role-meta{ margin-top:10px; color:var(--ink-soft); font-size:16px; }
@@ -1096,14 +1096,14 @@ function applyContent(next){
 }
 const finished = e => new Date(e.finished + '-15T12:00:00').toLocaleDateString('en-US', { month: 'long', year: 'numeric' }) + (e.gpa ? ', GPA ' + escapeHTML(e.gpa) : '');
 
-/* Career track, drawn to scale from the first job to this month */
+/* Career track, drawn to scale: this month on the left, the first job on the right */
 function renderTrack(roles){
-  const first = roles[0].start, last = Math.max(nowIndex(), first + 1), pct = i => (i - first) / (last - first) * 100;
-  const rows = [...roles].reverse().map(r => `<div class="track-row"><div class="track-bar ${r.layer} ${r.current ? 'now' : ''}" style="left:${pct(r.start)}%;width:${pct(r.end) - pct(r.start)}%">${escapeHTML(r.title)}</div></div>`).join('');
+  const first = roles[0].start, last = Math.max(nowIndex(), first + 1), pct = i => (last - i) / (last - first) * 100;
+  const rows = [...roles].reverse().map(r => `<div class="track-row"><div class="track-bar ${r.layer} ${r.current ? 'now' : ''}" style="left:${pct(r.end)}%;width:${pct(r.start) - pct(r.end)}%">${escapeHTML(r.title)}</div></div>`).join('');
   const years = [];
   for(let i = Math.ceil(first / 12) * 12; i < last; i += 12) years.push(i);
   const step = Math.max(1, Math.ceil(years.length / Math.max(2, Math.floor($('track').clientWidth / 64))));
-  const ticks = years.filter((i, n) => n % step === 0 && pct(i) < 94).map(i => `<span style="left:${pct(i)}%">${i / 12}</span>`).join('');
+  const ticks = years.filter((i, n) => n % step === 0 && pct(i) / 100 * $('track').clientWidth >= 46).map(i => `<span style="left:${pct(i)}%">${i / 12}</span>`).join('');
   $('track').innerHTML = rows + `<div class="track-axis">${ticks}</div>`;
   /* A bar too short for its title gets the title beside it, on the roomier side. */
   $('track').querySelectorAll('.track-bar').forEach(bar => {
