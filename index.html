@@ -1031,9 +1031,11 @@ const DEFAULT_CONTENT = {
       "link": "https://corvusre.com",
       "summary": "CorvusRE builds software for commercial real estate: CorvusPT for Texas property tax protests and CorvusDP for property development and permitting. As a forward deployment engineer I worked with the team to turn business needs into working features and deploy them.",
       "bullets": [
-        "Built features end to end on a React and TanStack front end and a Supabase back end (Postgres and Deno edge functions).",
-        "Connected live county data sources, such as appraisal records and tax bills, so the product reads current public data.",
-        "Built AI-assisted property analysis and set up automated testing and deployment with GitHub Actions."
+        "Built features end to end in TypeScript: a React and TanStack front end, and a Supabase back end with Postgres and Deno edge functions.",
+        "Designed Postgres tables with row-level security, so every customer sees only their own properties, documents and cases.",
+        "Connected live county data sources, such as appraisal records, tax bills and parcel maps, so the product reads current public data instead of a paid feed.",
+        "Built AI-assisted property analysis that stores each result and reuses it, so the same analysis isn't paid for twice.",
+        "Set up automated checks and deployment with GitHub Actions: type checks, linting, unit and browser tests on every change."
       ]
     }
   ],
@@ -1628,10 +1630,20 @@ const SKILL_WORDING = {
   "Metadata & lineage": "metadata and lineage",
   "AWS (S3, RDS, Lambda, EC2)": "AWS",
   "Oracle DB": "Oracle",
-  "KPI definition": "KPIs"
+  "KPI definition": "KPIs",
+  "ReactJS": "ReactJS|React",
+  "JavaScript": "JavaScript|TypeScript",
+  "PostgreSQL": "PostgreSQL|Postgres"
 };
 function renderSkills(){
-  const bullets = getRoles().reverse().flatMap(role => [role.summary, ...role.bullets].filter(Boolean).map(text => ({ role, text })));
+  /* Every job, contracting role and internship, each line labelled with where it was done. */
+  const line = (where, text) => ({ where, text });
+  const span = p => p.start ? `${label(toIndex(p.start))} to ${p.end ? label(toIndex(p.end)) : 'present'}` : '';
+  const bullets = [
+    ...getRoles().reverse().flatMap(role => [role.summary, ...role.bullets].filter(Boolean).map(text => line(`${role.title}, ${roleDates(role)}`, text))),
+    ...['projects', 'internships'].flatMap(kind => (content[kind] || []).flatMap(p => [p.summary, ...(p.bullets || [])].filter(Boolean)
+      .map(text => line([[p.role, p.name].filter(Boolean).join(' at '), span(p)].filter(Boolean).join(', '), text))))
+  ];
   const buttons = []; let python = null;
   SKILLS = []; $('skillCats').textContent = '';
   content.skills.forEach(cat => {
@@ -1657,7 +1669,7 @@ function renderSkills(){
   function show(btn, hits, find){
     buttons.forEach(b => b.setAttribute('aria-pressed', b === btn));
     $('evidence').innerHTML = `<h3>${escapeHTML(btn.textContent)}</h3><ul>` + hits.map(h =>
-      `<li><small>${escapeHTML(h.role.title)}, ${roleDates(h.role)}</small>${escapeHTML(h.text.replace(find, '\u0001$&\u0002')).replace(/\u0001/g, '<mark>').replace(/\u0002/g, '</mark>')}</li>`).join('') + '</ul>';
+      `<li><small>${escapeHTML(h.where)}</small>${escapeHTML(h.text.replace(find, '\u0001$&\u0002')).replace(/\u0001/g, '<mark>').replace(/\u0002/g, '</mark>')}</li>`).join('') + '</ul>';
   }
   $('evidence').hidden = !buttons.length;
   (python || buttons[0])?.click();
