@@ -954,6 +954,8 @@ const DEFAULT_CONTENT = {
         "Built a data quality and validation framework with Python, SQL, and Great Expectations, achieving 98% data accuracy and reducing downstream reporting discrepancies.",
         "Designed Redis caching strategies and tuned SQL/Oracle queries, improving data access layer performance by 35% and cutting average query latency by 25%.",
         "Integrated AWS services (S3, RDS, Lambda) into scalable ingestion pipelines; implemented row-level security and access controls.",
+        "Packaged pipeline jobs as Docker images and ran them on Kubernetes, so each job had the same environment in development, testing and production.",
+        "Set up Jenkins CI/CD pipelines that built, tested and deployed ETL code and Airflow DAGs on every merge.",
         "Partnered with Product and Engineering to define KPIs, instrument telemetry, and build automated Tableau/Power BI dashboards enabling self-service analytics."
       ]
     },
@@ -970,7 +972,8 @@ const DEFAULT_CONTENT = {
         "Built enterprise ETL/ELT workflows in Python, Java, and Shell to automate ingestion and transformation for BI reporting across heterogeneous source systems.",
         "Designed and maintained logical data models (star/snowflake schemas) with documented metadata and lineage; wrote complex SQL, stored procedures, and triggers against Oracle and MySQL.",
         "Collaborated with QA to implement data validation and regression tests, enforcing data quality across ETL and transformation logic.",
-        "Applied Redis caching and async/multi-threaded processing to improve response times for high-throughput reporting pipelines."
+        "Applied Redis caching and async/multi-threaded processing to improve response times for high-throughput reporting pipelines.",
+        "Built Java Spring Boot REST services that served processed reporting data to downstream applications and dashboards."
       ]
     }
   ],
@@ -988,7 +991,8 @@ const DEFAULT_CONTENT = {
         "Led technical design and delivery for product features.",
         "Turned product requirements into technical plans and priorities.",
         "Guided developers through code reviews and engineering best practices.",
-        "Worked with stakeholders to plan and deliver releases."
+        "Worked with stakeholders to plan and deliver releases.",
+        "Ran A/B tests on new product features and used cohort analysis of user sign-up and retention to decide what to build next."
       ]
     },
     {
@@ -1003,7 +1007,8 @@ const DEFAULT_CONTENT = {
       "bullets": [
         "Designed, built and maintained ETL pipelines and data transformations.",
         "Performed data validation and troubleshooting to keep data accurate and reliable.",
-        "Optimized SQL queries and ETL jobs."
+        "Optimized SQL queries and ETL jobs.",
+        "Built pipelines that moved application data from MongoDB into the analytics warehouse for reporting."
       ]
     },
     {
@@ -1633,7 +1638,8 @@ const SKILL_WORDING = {
   "KPI definition": "KPIs",
   "ReactJS": "ReactJS|React",
   "JavaScript": "JavaScript|TypeScript",
-  "PostgreSQL": "PostgreSQL|Postgres"
+  "PostgreSQL": "PostgreSQL|Postgres",
+  "A/B testing": "A/B test(?:s|ing)?"
 };
 function renderSkills(){
   /* Every job, contracting role and internship, each line labelled with where it was done. */
