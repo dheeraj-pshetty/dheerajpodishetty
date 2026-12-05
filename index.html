@@ -1475,7 +1475,7 @@ const net = (() => {
     quiet();
   }
   /* Clear the network behind text, with a soft edge, so nothing ever crosses a word. */
-  const TEXT = '#hero h1, .hero-desc, .hero-actions, .tenure > div, .section h2, .section .lead, .track, .role > div, .skill-cat, .issuer, .samples, .schema, .run-row, #sqlResult table, .edu-grid > div, .contact-grid > div, .contact-grid > form';
+  const TEXT = '#hero h1, .hero-desc, .hero-actions, .tenure > div, .section h2, .section .lead, .track, .role > div, .role > .positions, .skill-cat, .issuer, .samples, .schema, .run-row, #sqlResult table, .edu-grid > div, .contact-grid > div, .contact-grid > form';
   let blocks = [], blocksAt = -1e9;
   function textRects(){
     if(performance.now() - blocksAt > 1000){ blocks = [...document.querySelectorAll(TEXT)]; blocksAt = performance.now(); }
